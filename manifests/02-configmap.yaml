@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: httpd-content
+  namespace: aplicacao-web
+data:
+  index.html.template: |
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Aplicação WEB</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                margin: 0;
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+                color: #fff;
+            }
+            .container {
+                text-align: center;
+                padding: 3rem;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 20px;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            }
+            h1 {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+                color: #e94560;
+            }
+            .pod-info {
+                font-size: 1.3rem;
+                color: #a8d8ea;
+                margin-top: 1rem;
+            }
+            .pod-name {
+                font-weight: bold;
+                color: #53d8fb;
+                font-family: 'Courier New', monospace;
+                background: rgba(83, 216, 251, 0.1);
+                padding: 0.3rem 0.8rem;
+                border-radius: 8px;
+                display: inline-block;
+                margin-top: 0.5rem;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Aplicação WEB</h1>
+            <p class="pod-info">Executando no POD:</p>
+            <span class="pod-name">POD_NAME_PLACEHOLDER</span>
+        </div>
+    </body>
+    </html>

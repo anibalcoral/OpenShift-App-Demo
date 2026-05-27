@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: aplicacao-web
+  annotations:
+    openshift.io/description: "Aplicação WEB de exemplo"
+    openshift.io/display-name: "Aplicacao Web"

@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: aplicacao-web
+  namespace: aplicacao-web
+  labels:
+    app: aplicacao-web
+spec:
+  to:
+    kind: Service
+    name: aplicacao-web
+    weight: 100
+  port:
+    targetPort: 8080
+  wildcardPolicy: None

@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aplicacao-web
+  namespace: aplicacao-web
+  labels:
+    app: aplicacao-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: aplicacao-web
+  template:
+    metadata:
+      labels:
+        app: aplicacao-web
+    spec:
+      containers:
+        - name: httpd
+          image: registry.access.redhat.com/ubi8/httpd-24:latest
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          command:
+            - /bin/bash
+            - -c
+            - |
+              sed "s/POD_NAME_PLACEHOLDER/$HOSTNAME/" /opt/templates/index.html.template > /var/www/html/index.html
+              exec run-httpd
+          volumeMounts:
+            - name: html-template
+              mountPath: /opt/templates
+            - name: html-content
+              mountPath: /var/www/html
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+      volumes:
+        - name: html-template
+          configMap:
+            name: httpd-content
+        - name: html-content
+          emptyDir: {}
